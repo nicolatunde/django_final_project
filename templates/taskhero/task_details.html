@@ -1,0 +1,99 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}Task Detail - TaskHero{% endblock %}
+
+{% block main %}
+<div class="dtdetail-container">
+    <div class="dtdetail-wrapper">
+        <div class="dtdetail-header">
+            <nav class="dtdetail-breadcrumb">
+                <a href="{% url 'task_hero:dash_board' %}" class="dtdetail-breadcrumb-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+            </nav>
+        </div>
+
+        <div class="dtdetail-card">
+            <div class="dtdetail-header-section">
+                <div class="dtdetail-title-section">
+                    <h1 class="dtdetail-title">{{ task.title }}</h1>
+                    <span class="dtdetail-badge dtdetail-status-overdue">{{ task.expire_date }}</span>
+                </div>
+                <div class="dtdetail-actions">
+                    <a href="{% url 'task_hero:update_task' task.id %}" class="dtdetail-btn dtdetail-btn-secondary">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'task_hero:delete' task.id %}" class="dtdetail-btn dtdetail-btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+
+            <div class="dtdetail-content">
+                <div class="dtdetail-main">
+                    <div class="dtdetail-section">
+                        <h3 class="dtdetail-section-title">
+                            <i class="fas fa-align-left"></i> Description
+                        </h3>
+                        <p class="dtdetail-description">{{ task.description }}</p>
+                    </div>
+                </div>
+
+                <div class="dtdetail-sidebar">
+                    <div class="dtdetail-section">
+                        <h3 class="dtdetail-section-title">
+                            <i class="fas fa-info-circle"></i> Task Information
+                        </h3>
+                        <div class="dtdetail-info">
+                            <div class="dtdetail-info-item">
+                                <span class="dtdetail-label"><i class="fas fa-flag"></i> Priority</span>
+                                <span class="dtdetail-value">{{ task.get_priority_display }}</span>
+                            </div>
+                            <div class="dtdetail-info-item">
+                                <span class="dtdetail-label"><i class="fas fa-tasks"></i> Status</span>
+                                <span class="dtdetail-value">{{ task.get_status_display }}</span>
+                            </div>
+                            <div class="dtdetail-info-item">
+                                <span class="dtdetail-label"><i class="fas fa-calendar"></i> Due Date</span>
+                                <span class="dtdetail-value">{{ task.due_date }}</span>
+                            </div>
+                            <div class="dtdetail-info-item">
+                                <span class="dtdetail-label"><i class="fas fa-clock"></i> Created</span>
+                                <span class="dtdetail-value">{{ task.created_on }}</span>
+                            </div>
+                            <div class="dtdetail-info-item">
+                                <span class="dtdetail-label"><i class="fas fa-edit"></i> Last Updated</span>
+                                <span class="dtdetail-value">May 20, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dtdetail-section">
+                        <h3 class="dtdetail-section-title">
+                            <i class="fas fa-exchange-alt"></i> Quick Actions
+                        </h3>
+                        <div class="dtdetail-actions-column">
+                            <button class="dtdetail-btn-outline">
+                                <i class="fas fa-play"></i> Move to In Progress
+                            </button>
+                            <button class="dtdetail-btn-outline">
+                                <i class="fas fa-check"></i> Mark as Completed
+                            </button>
+                            <button class="dtdetail-btn-outline">
+                                <i class="fas fa-copy"></i> Duplicate Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+ <link rel="stylesheet" href="{% static 'taskhero/extra.css' %}">
+{% endblock %}

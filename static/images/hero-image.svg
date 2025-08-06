@@ -1,0 +1,120 @@
+<svg width="500" height="400" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="500" height="400" fill="url(#primaryGradient)" opacity="0.05"/>
+  
+  <!-- Desktop Computer -->
+  <rect x="50" y="80" width="400" height="240" rx="12" fill="#1e293b" filter="url(#shadow)"/>
+  <rect x="60" y="90" width="380" height="220" rx="8" fill="#0f172a"/>
+  
+  <!-- Screen Content - Kanban Board -->
+  <rect x="70" y="100" width="360" height="200" rx="6" fill="white"/>
+  
+  <!-- Column 1 - To Do -->
+  <rect x="80" y="110" width="110" height="180" rx="6" fill="url(#cardGradient)" filter="url(#shadow)"/>
+  <rect x="85" y="115" width="100" height="25" rx="4" fill="#fef7f7"/>
+  <text x="90" y="130" font-family="Inter" font-size="8" font-weight="600" fill="#b91c1c">TO DO</text>
+  <circle cx="175" cy="127" r="8" fill="#fecaca"/>
+  <text x="171" y="131" font-family="Inter" font-size="6" font-weight="600" fill="#b91c1c">2</text>
+  
+  <!-- Task Cards in To Do -->
+  <rect x="90" y="150" width="90" height="35" rx="4" fill="white" stroke="#e2e8f0"/>
+  <rect x="93" y="153" width="40" height="2" rx="1" fill="#334155"/>
+  <rect x="93" y="157" width="30" height="1.5" rx="0.75" fill="#64748b"/>
+  <rect x="93" y="171" width="20" height="8" rx="4" fill="#fee2e2"/>
+  <text x="97" y="177" font-family="Inter" font-size="4" font-weight="500" fill="#dc2626">High</text>
+  <rect x="115" y="171" width="25" height="8" rx="4" fill="#fee2e2"/>
+  <text x="119" y="177" font-family="Inter" font-size="4" font-weight="500" fill="#dc2626">Overdue</text>
+  
+  <rect x="90" y="195" width="90" height="35" rx="4" fill="white" stroke="#e2e8f0"/>
+  <rect x="93" y="198" width="45" height="2" rx="1" fill="#334155"/>
+  <rect x="93" y="202" width="35" height="1.5" rx="0.75" fill="#64748b"/>
+  <rect x="93" y="216" width="25" height="8" rx="4" fill="#fef3c7"/>
+  <text x="97" y="222" font-family="Inter" font-size="4" font-weight="500" fill="#d97706">Medium</text>
+  
+  <!-- Column 2 - In Progress -->
+  <rect x="200" y="110" width="110" height="180" rx="6" fill="url(#cardGradient)" filter="url(#shadow)"/>
+  <rect x="205" y="115" width="100" height="25" rx="4" fill="#fffbeb"/>
+  <text x="210" y="130" font-family="Inter" font-size="8" font-weight="600" fill="#c2410c">IN PROGRESS</text>
+  <circle cx="295" cy="127" r="8" fill="#fed7aa"/>
+  <text x="291" y="131" font-family="Inter" font-size="6" font-weight="600" fill="#c2410c">1</text>
+  
+  <!-- Task Card in In Progress -->
+  <rect x="210" y="150" width="90" height="35" rx="4" fill="white" stroke="#e2e8f0"/>
+  <rect x="213" y="153" width="40" height="2" rx="1" fill="#334155"/>
+  <rect x="213" y="157" width="30" height="1.5" rx="0.75" fill="#64748b"/>
+  <rect x="213" y="171" width="20" height="8" rx="4" fill="#dbeafe"/>
+  <text x="217" y="177" font-family="Inter" font-size="4" font-weight="500" fill="#2563eb">Low</text>
+  
+  <!-- Column 3 - Completed -->
+  <rect x="320" y="110" width="110" height="180" rx="6" fill="url(#cardGradient)" filter="url(#shadow)"/>
+  <rect x="325" y="115" width="100" height="25" rx="4" fill="#f0f9ff"/>
+  <text x="330" y="130" font-family="Inter" font-size="8" font-weight="600" fill="#0369a1">COMPLETED</text>
+  <circle cx="415" cy="127" r="8" fill="#bae6fd"/>
+  <text x="411" y="131" font-family="Inter" font-size="6" font-weight="600" fill="#0369a1">1</text>
+  
+  <!-- Task Card in Completed -->
+  <rect x="330" y="150" width="90" height="35" rx="4" fill="white" stroke="#e2e8f0"/>
+  <rect x="333" y="153" width="50" height="2" rx="1" fill="#334155"/>
+  <rect x="333" y="157" width="40" height="1.5" rx="0.75" fill="#64748b"/>
+  <rect x="333" y="171" width="20" height="8" rx="4" fill="#fee2e2"/>
+  <text x="337" y="177" font-family="Inter" font-size="4" font-weight="500" fill="#dc2626">High</text>
+  
+  <!-- Desktop Stand -->
+  <rect x="200" y="320" width="100" height="8" rx="4" fill="#64748b"/>
+  <rect x="220" y="315" width="60" height="20" rx="4" fill="#475569"/>
+  
+  <!-- Floating Elements -->
+  <!-- Productivity Icons -->
+  <circle cx="420" cy="60" r="25" fill="white" filter="url(#shadow)" opacity="0.9"/>
+  <path d="M410 60L415 65L430 50" stroke="url(#primaryGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <circle cx="80" cy="40" r="20" fill="white" filter="url(#shadow)" opacity="0.9"/>
+  <rect x="75" y="35" width="3" height="10" rx="1.5" fill="url(#primaryGradient)"/>
+  <rect x="79" y="38" width="3" height="7" rx="1.5" fill="url(#primaryGradient)"/>
+  <rect x="83" y="41" width="3" height="4" rx="1.5" fill="url(#primaryGradient)"/>
+  
+  <!-- Calendar -->
+  <rect x="400" y="340" width="40" height="35" rx="4" fill="white" filter="url(#shadow)"/>
+  <rect x="403" y="343" width="34" height="8" rx="2" fill="url(#primaryGradient)"/>
+  <rect x="406" y="355" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="412" y="355" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="418" y="355" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="424" y="355" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="406" y="361" width="4" height="3" rx="1" fill="url(#primaryGradient)"/>
+  <rect x="412" y="361" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="418" y="361" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  <rect x="424" y="361" width="4" height="3" rx="1" fill="#e2e8f0"/>
+  
+  <!-- Clock -->
+  <circle cx="60" cy="340" r="25" fill="white" filter="url(#shadow)"/>
+  <circle cx="60" cy="340" r="20" stroke="#e2e8f0" stroke-width="1" fill="none"/>
+  <line x1="60" y1="340" x2="60" y2="328" stroke="url(#primaryGradient)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="60" y1="340" x2="70" y2="340" stroke="url(#primaryGradient)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="340" r="2" fill="url(#primaryGradient)"/>
+  
+  <!-- Progress Bars -->
+  <rect x="20" y="150" width="15" height="80" rx="7.5" fill="white" filter="url(#shadow)" opacity="0.8"/>
+  <rect x="22" y="152" width="11" height="60" rx="5.5" fill="#e2e8f0"/>
+  <rect x="22" y="172" width="11" height="40" rx="5.5" fill="url(#primaryGradient)"/>
+  
+  <!-- Task Completion Indicator -->
+  <circle cx="450" cy="150" r="15" fill="white" filter="url(#shadow)"/>
+  <circle cx="450" cy="150" r="12" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+  <circle cx="450" cy="150" r="12" stroke="url(#primaryGradient)" stroke-width="2" fill="none" 
+          stroke-dasharray="28.26" stroke-dashoffset="7.065" transform="rotate(-90 450 150)"/>
+  <text x="446" y="154" font-family="Inter" font-size="8" font-weight="600" fill="url(#primaryGradient)">75%</text>
+</svg>

@@ -1,0 +1,256 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - TaskHero{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'taskhero/extra.css' %}">{% endblock %}
+
+{% block main %}
+    <div class="dashboard-header">
+        <div id="message-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                           {{ message.extra_tags }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="header-content">
+            <div class="header-text">
+                <h1 class="dashboard-title">Your Tasks</h1>
+                <p class="dashboard-subtitle">Manage and track your progress</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="add-task">
+                    <i class="fas fa-plus"></i>
+                    Add New Task
+                </button>
+            </div>
+            <div class="total-task">
+                <h4 class="total-task-title">Total Task</h4>
+                <p class="total-task-count">{{ all_task }}</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-content">
+    <div class="container">
+        <div class="kanban-board">
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2 class="column-title">
+                        <i class="fas fa-list"></i>
+                        TO DO
+                    </h2>
+                    <span class="task-count" id="todo-count">{{ count_to_do }}</span>
+                </div>
+                <div class="column-content" id="todo-column">
+                    {% for task in todo_tasks %}
+                    {% if task %}
+                    <div class="task-card" data-task-id="{{ task.id }}">
+                        <div class="task-header">
+                            <h3 class="task-title">{{ task.title }}</h3>
+                            <div class="task-actions">
+                                <a href="{% url 'task_hero:update_task' task.id %}">
+                                    <button class="action-btn edit-btn" title="Edit Task">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </a>
+                                <a href="{% url 'task_hero:delete' task.id %}">
+                                    <button class="action-btn delete-btn" title="Delete Task">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="task-meta">
+                            <div class="task-due-date">
+                                <i class="fas fa-calendar"></i>
+                                Due date:{{ task.due_date }}
+                            </div>
+                            <div class="task-badges">
+                                <span class="priority-badge priority-high">{{ task.get_priority_display }}</span>
+                                <span class="status-badge status-overdue">{{ task.expire_date }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% empty %}
+                     <div class="empty-state" id="empty-state">
+                          <div class="empty-state-content">
+                              <i class="fas fa-tasks empty-state-icon"></i>
+                              <h3 class="empty-state-title">No tasks To do</h3>
+                              <p class="empty-state-description">Create task on this category</p>
+                              <button class="btn btn-primary" id="add-task1">
+                                  <i class="fas fa-plus"></i>
+                                  Create TasK
+                              </button>
+                          </div>
+                    </div>
+                    {% endfor %} 
+                </div>
+            </div>
+            
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2 class="column-title">
+                        <i class="fas fa-list"></i>
+                        IN PROGRESS
+                    </h2>
+                    <span class="task-count" id="todo-count">{{ count_progress }}</span>
+                </div>
+                <div class="column-content" id="todo-column">
+            
+                    {% for task in inprogress_tasks %}
+                    <div class="task-card" data-task-id="{{ task.id }}">
+                        <div class="task-header">
+                            <h3 class="task-title">{{ task.title }}</h3>
+                            <div class="task-actions">
+                                <a href="{% url 'task_hero:update_task' task.id %}">
+                                    <button class="action-btn edit-btn" title="Edit Task">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </a>
+                                <a href="{% url 'task_hero:delete' task.id %}">
+                                    <button class="action-btn delete-btn" title="Delete Task">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="task-meta">
+                            <div class="task-due-date">
+                                <i class="fas fa-calendar"></i>
+                                Due date:{{ task.due_date }}
+                            </div>
+                            <div class="task-badges">
+                                <span class="priority-badge priority-high">{{ task.get_priority_display }}</span>
+                                <span class="status-badge status-overdue">{{ task.expire_date }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                     <div class="empty-state" id="empty-state">
+                          <div class="empty-state-content">
+                              <i class="fas fa-tasks empty-state-icon"></i>
+                              <h3 class="empty-state-title">No tasks In progress</h3>
+                              <p class="empty-state-description">Create task on this category</p>
+                              <button class="btn btn-primary" id="add-task2">
+                                  <i class="fas fa-plus"></i>
+                                  Create Task
+                              </button>
+                          </div>
+                    </div>
+                    {% endfor %} 
+                </div>
+            </div>
+            
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2 class="column-title">
+                        <i class="fas fa-list"></i>
+                        COMPLETED
+                    </h2>
+                    <span class="task-count" id="todo-count">{{ count_completed }}</span>
+                </div>
+                <div class="column-content" id="todo-column">
+                    {% for task in completed_tasks %}
+                    <div class="task-card" data-task-id="{{ task.id }}">
+                    
+                        <div class="task-header">
+                            <h3 class="task-title">{{ task.title }}</h3>
+                           <div class="task-actions">
+                                <a href="{% url 'task_hero:update_task' task.id %}">
+                                    <button class="action-btn edit-btn" title="Edit Task">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </a>
+                                <a href="{% url 'task_hero:delete' task.id %}">
+                                    <button class="action-btn delete-btn" title="Delete Task">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                       
+                        
+                    </div>
+                    {% empty %}
+                     <div class="empty-state" id="empty-state">
+                          <div class="empty-state-content">
+                              <i class="fas fa-tasks empty-state-icon"></i>
+                              <h3 class="empty-state-title">No tasks is completed </h3>
+                              <p class="empty-state-description">Create task on this category</p>
+                              <button class="btn btn-primary" id="add-task3">
+                                  <i class="fas fa-plus"></i>
+                                  Create Task 
+                              </button>
+                          </div>
+                    </div>
+                    {% endfor %} 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Click on task card, but ignore clicks on action buttons
+    document.addEventListener('click', function(e) {
+        const taskCard = e.target.closest('.task-card');
+        const clickedInsideActions = e.target.closest('.task-actions');
+        if (taskCard && !clickedInsideActions) {
+            const taskId = taskCard.dataset.taskId;
+            if (taskId) {
+                window.location.href = `/task_details/${taskId}/`;
+            }
+        }
+        
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+    const alerts = document.querySelectorAll(".alert");
+
+    alerts.forEach(function (alert) {
+        // Slide out after 5 seconds
+        setTimeout(() => {
+      alert.classList.add("slide-out");
+
+      // Remove from DOM after slide
+      setTimeout(() => {
+        alert.remove();
+      }, 600); // match CSS transition
+    }, 2000);
+  });
+});
+
+
+
+   document.getElementById('add-task').addEventListener('click', function () {
+    window.location.href = "{% url 'task_hero:create_task' %}";
+    return
+    }); 
+      document.getElementById('add-task1').addEventListener('click', function () {
+    window.location.href = "{% url 'task_hero:create_task' %}";
+    return
+    }); 
+   document.getElementById('add-task2').addEventListener('click', function () {
+    window.location.href = "{% url 'task_hero:create_task' %}";
+    return
+    }); 
+   document.getElementById('add-task3').addEventListener('click', function () {
+    window.location.href = "{% url 'task_hero:create_task' %}";
+    return
+    });
+
+
+</script>
+{% endblock %}

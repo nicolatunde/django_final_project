@@ -1,0 +1,174 @@
+\{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}Edit Task - TaskHero{% endblock %}
+
+{% block main %}
+<div class="update-task-detail-container">
+  <div class="update-container">
+    <div class="update-task-detail-header">
+      <nav class="update-breadcrumb">
+        <a href="{% url 'task_hero:dash_board' %}" class="dtdetail-breadcrumb-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+        </a>
+      </nav>
+    </div>
+
+    <div class="update-task-detail-card">
+      <div class="update-task-detail-header-section">
+        <div class="update-task-detail-title-section">
+          <h1 class="update-task-detail-title">
+            Task Title: <span class="update-task-title-edit">{{ task.title }}</span>
+          </h1>
+          <p class="update-dashboard-subtitle">Update task information and settings</p>
+        </div>
+        <div class="update-task-detail-actions">
+          <a href="{% url 'task_hero:task_details' task.id %}" class="update-btn update-btn-secondary">
+            <i class="fas fa-eye"></i> View Details
+          </a>
+        </div>
+      </div>
+
+      <div class="update-task-detail-content" style="grid-template-columns: 1fr;">
+        <div class="update-task-detail-main">
+          <form method="post" action="{% url 'task_hero:update_task' task.id %}" class="update-task-form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="update-form-errors">
+                {% for error in form.non_field_errors %}
+                  <div class="update-error-message">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="update-detail-section">
+              <h3 class="update-detail-section-title">
+                <i class="fas fa-info-circle"></i> Basic Information
+              </h3>
+              <div class="update-detail-section-content">
+                <div class="update-form-group">
+                  <label for="title" class="update-form-label">
+                    <i class="fas fa-heading"></i> Task Title *
+                  </label>
+                  <input type="text" name="title" class="update-title-field" value="{{ form.title.value|default_if_none:'' }}">
+                  {% if form.title.errors %}
+                    <div class="update-field-errors">
+                      {% for error in form.title.errors %}
+                        <span class="update-field-error">{{ error }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="update-form-group">
+                  <label for="description" class="update-form-label">
+                    <i class="fas fa-align-left"></i> Description
+                  </label>
+                  <textarea name="description" class="update-description-field">{{ form.description.value|default_if_none:'' }}</textarea>
+                  {% if form.description.errors %}
+                    <div class="update-field-errors">
+                      {% for error in form.description.errors %}
+                        <span class="update-field-error">{{ error }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  <small class="update-field-help">Provide details about the task</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="update-detail-section">
+              <h3 class="update-detail-section-title">
+                <i class="fas fa-cogs"></i> Task Settings
+              </h3>
+              <div class="update-detail-section-content">
+                <div class="update-form-row">
+                  <div class="update-form-group">
+                    <label for="id_status" class="update-form-label">
+                      <i class="fas fa-tasks"></i> Status *
+                    </label>
+                    <select name="status" id="id_status" class="update-custom-select">
+                      {% for value, label in form.fields.status.choices %}
+                        <option class="update-status-option" value="{{ value }}"
+                          {% if form.data.status == value or form.initial.status == value %}selected{% endif %}>
+                          {{ label }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                    {% if form.status.errors %}
+                      <div class="update-field-errors">
+                        {% for error in form.status.errors %}
+                          <span class="update-field-error">{{ error }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                    <small class="update-field-help">Select the task status</small>
+                  </div>
+
+                  <div class="update-form-group">
+                    <label for="id_priority" class="update-form-label">
+                      <i class="fas fa-flag"></i> Priority
+                    </label>
+                    <select name="priority" id="id_priority" class="update-custom-select">
+                      {% for value, label in form.fields.priority.choices %}
+                        <option class="update-status-option" value="{{ value }}"
+                          {% if form.data.priority == value or form.initial.priority == value %}selected{% endif %}>
+                          {{ label }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                    {% if form.priority.errors %}
+                      <div class="update-field-errors">
+                        {% for error in form.priority.errors %}
+                          <span class="update-field-error">{{ error }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                    <small class="update-field-help">Select the task priority</small>
+                  </div>
+                </div>
+
+                <div class="update-form-group">
+                  <label for="due_date" class="update-form-label">
+                    <i class="fas fa-calendar"></i> Due Date
+                  </label>
+                  <input type="date" name="due_date" class="update-date-field" value="{{ form.due_date.value|date:'Y-m-d' }}">
+                  {% if form.due_date.errors %}
+                    <div class="update-field-errors">
+                      {% for error in form.due_date.errors %}
+                        <span class="update-field-error">{{ error }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  <small class="update-field-help">Optional deadline for task completion</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="update-detail-section">
+              <div class="update-detail-section-content">
+                <div class="update-form-actions">
+                  <a href="{% url 'task_hero:task_details' task.id %}" class="update-btn update-btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                  </a>
+                  <button type="submit" class="update-btn update-btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+ <link rel="stylesheet" href="{% static 'taskhero/extra.css' %}">
+{% endblock %}

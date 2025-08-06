@@ -1,0 +1,108 @@
+{% extends "partials/base.html" %}
+{% load static %}
+
+{% block title %}Log In{% endblock %}
+
+{% block main %}
+    <div id="message-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                           {{ message.extra_tags }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+    </div>
+<div class="loginn-container">
+    <div class="loginn-form-wrapper">
+        <h2 class="loginn-heading">Welcome Back</h2>
+        <form class="loginn-form" method='POST' action="{% url 'users:login' %}">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <ul class="ul-error">
+                    {% for error in form.non_field_errors %}
+                        <li class="li-error">{{ error }}</li>
+                    {% endfor %}                
+                </ul>
+            {% endif %}
+            
+            {% if form.username.errors %}
+                <ul class="ul-error">
+                    {% for error in form.username.errors %}
+                        <li class="li-error">{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <label for="loginn-username">Username</label>
+            <input type="text" 
+                   id="loginn-username" 
+                   name="username" 
+                   placeholder="Enter your username" 
+                   value="{{ form.username.value|default_if_none:'' }}" 
+                   class="{% if form.username.errors %}loginn-error{% endif %}"
+                   required>
+            
+            {% if form.password.errors %}
+                <ul class="ul-error">
+                    {% for error in form.password.errors %}
+                        <li class="li-error">{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <label for="loginn-password">Password</label>
+            <input type="password" 
+                   id="loginn-password" 
+                   name="password" 
+                   placeholder="Enter your password" 
+                   class="{% if form.password.errors %}loginn-error{% endif %}"
+                   required>
+
+            <button type="submit" class="loginn-button">Log In</button>
+            
+            <div class="loginn-links">
+                <a href="{% url 'users:register' %}" class="loginn-link">Don't have an account? Sign up</a>
+                <br>
+                <a href="#" class="loginn-link">Forgot your password?</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% block extra_css %}
+ <link rel="stylesheet" href="{% static 'taskhero/extralogin.css' %}">
+{% endblock %}
+
+{% endblock main %}
+
+
+
+{% block extra_js %}
+<script>
+// Add loading state to form submission
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.loginn-form');
+    const button = document.querySelector('.loginn-button');
+    
+    if (form && button) {
+        form.addEventListener('submit', function() {
+            button.classList.add('loginn-loading');
+            button.disabled = true;
+        });
+    }
+    
+    // Add real-time validation styling
+    const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            if (this.value.trim() !== '') {
+                this.classList.remove('loginn-error');
+                this.classList.add('loginn-success');
+            } else {
+                this.classList.remove('loginn-success');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+
